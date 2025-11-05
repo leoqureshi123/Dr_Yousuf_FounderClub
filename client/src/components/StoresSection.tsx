@@ -6,13 +6,18 @@ export default function StoresSection() {
   const { ref, isVisible } = useScrollAnimation(0.1);
 
   return (
-    <section id="stores" className="py-24 md:py-32 bg-background" ref={ref}>
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <section id="stores" className="relative py-24 md:py-32 overflow-hidden" ref={ref}>
+      <div className="absolute inset-0 bg-gradient-to-b from-card/30 via-background to-card/30" />
+      
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4" data-testid="text-stores-title">
+          <h2 
+            className="text-4xl md:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent mb-4" 
+            data-testid="text-stores-title"
+          >
             Our Portfolio
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-foreground/70 max-w-2xl mx-auto">
             23+ successful e-commerce stores across fashion, technology, and lifestyle
           </p>
         </div>

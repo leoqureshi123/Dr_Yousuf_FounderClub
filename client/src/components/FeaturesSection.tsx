@@ -44,13 +44,18 @@ export default function FeaturesSection() {
   const { ref, isVisible } = useScrollAnimation(0.2);
 
   return (
-    <section id="features" className="py-24 md:py-32 bg-card" ref={ref}>
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
+    <section id="features" className="relative py-24 md:py-32 overflow-hidden" ref={ref}>
+      <div className="absolute inset-0 bg-gradient-to-b from-background via-card/50 to-background" />
+      
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4" data-testid="text-features-title">
+          <h2 
+            className="text-4xl md:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent mb-4" 
+            data-testid="text-features-title"
+          >
             What We Do
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-foreground/70 max-w-2xl mx-auto">
             Comprehensive solutions for building and scaling your digital presence
           </p>
         </div>
@@ -63,21 +68,27 @@ export default function FeaturesSection() {
             return (
               <div
                 key={index}
-                className={`bg-background p-8 rounded-xl border border-border hover-elevate active-elevate-2 transition-all duration-700 ${
+                className={`group relative bg-gradient-to-br from-card/60 to-card/30 p-8 rounded-xl border border-primary/20 backdrop-blur-sm hover-elevate active-elevate-2 transition-all duration-700 ${
                   isVisible ? 'opacity-100 translate-x-0' : `opacity-0 ${translateX}`
                 }`}
-                style={{ transitionDelay: `${index * 100}ms` }}
+                style={{ 
+                  transitionDelay: `${index * 100}ms`,
+                  transform: isVisible ? 'perspective(1000px) rotateY(0deg) rotateX(0deg)' : 'perspective(1000px) rotateY(5deg) rotateX(5deg)',
+                  boxShadow: '0 0 40px rgba(168, 85, 247, 0.1)',
+                }}
                 data-testid={`card-feature-${index}`}
               >
-                <div className="mb-4">
-                  <div className="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center">
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                
+                <div className="relative mb-4">
+                  <div className="w-14 h-14 bg-gradient-to-br from-primary/20 to-accent/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                     <Icon className="w-7 h-7 text-primary" />
                   </div>
                 </div>
-                <h3 className="text-xl font-semibold text-foreground mb-3" data-testid={`text-feature-title-${index}`}>
+                <h3 className="relative text-xl font-semibold text-foreground mb-3" data-testid={`text-feature-title-${index}`}>
                   {feature.title}
                 </h3>
-                <p className="text-muted-foreground" data-testid={`text-feature-desc-${index}`}>
+                <p className="relative text-foreground/70" data-testid={`text-feature-desc-${index}`}>
                   {feature.description}
                 </p>
               </div>

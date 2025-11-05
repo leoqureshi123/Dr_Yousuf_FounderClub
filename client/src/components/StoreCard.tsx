@@ -39,25 +39,30 @@ export default function StoreCard({ name, url, category, imageType, delay = 0 }:
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group block bg-card border border-card-border rounded-xl overflow-hidden hover-elevate active-elevate-2 transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
-      style={{ animationDelay: `${delay}ms` }}
+      className="group block bg-gradient-to-br from-card/60 to-card/30 border border-primary/20 rounded-xl overflow-hidden backdrop-blur-sm hover-elevate active-elevate-2 transition-all duration-300 hover:shadow-2xl hover:-translate-y-2"
+      style={{ 
+        animationDelay: `${delay}ms`,
+        boxShadow: '0 0 30px rgba(168, 85, 247, 0.15)',
+        transform: 'perspective(1000px) rotateY(0deg)',
+      }}
       data-testid={`card-store-${name.toLowerCase().replace(/\s+/g, '-')}`}
     >
-      <div className="relative aspect-square overflow-hidden bg-muted">
+      <div className="relative aspect-square overflow-hidden bg-gradient-to-br from-primary/10 to-accent/10">
         <img
           src={image}
           alt={name}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 group-hover:rotate-2"
         />
-        <div className="absolute top-3 right-3 bg-background/90 backdrop-blur-sm p-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <ExternalLink className="w-4 h-4 text-foreground" />
+        <div className="absolute inset-0 bg-gradient-to-t from-card/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        <div className="absolute top-3 right-3 bg-gradient-to-br from-primary/90 to-accent/90 backdrop-blur-sm p-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg">
+          <ExternalLink className="w-4 h-4 text-white" />
         </div>
       </div>
       <div className="p-6">
-        <h3 className="text-xl font-semibold text-foreground mb-2" data-testid={`text-store-name-${name.toLowerCase().replace(/\s+/g, '-')}`}>
+        <h3 className="text-xl font-semibold text-foreground mb-2 group-hover:text-primary transition-colors" data-testid={`text-store-name-${name.toLowerCase().replace(/\s+/g, '-')}`}>
           {name}
         </h3>
-        <Badge variant="secondary" className="text-sm" data-testid={`badge-category-${category.toLowerCase().replace(/\s+/g, '-')}`}>
+        <Badge variant="secondary" className="text-sm bg-gradient-to-r from-primary/20 to-accent/20 border-primary/30" data-testid={`badge-category-${category.toLowerCase().replace(/\s+/g, '-')}`}>
           {category}
         </Badge>
       </div>

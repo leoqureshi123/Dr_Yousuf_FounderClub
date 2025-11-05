@@ -1,6 +1,6 @@
 import { useParallax } from '@/hooks/useParallax';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Users } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import heroImage from '@assets/generated_images/Hero_background_office_workspace_113c0a0c.png';
 
 export default function HeroSection() {
@@ -18,28 +18,53 @@ export default function HeroSection() {
 
   return (
     <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <div className="absolute inset-0 liquid-ether opacity-40" />
+      
       <div
-        className="absolute inset-0 z-0"
+        className="absolute inset-0 z-0 opacity-30"
         style={{
           backgroundImage: `url(${heroImage})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
-          transform: `translateY(${parallaxOffset}px)`,
+          transform: `translateY(${parallaxOffset}px) perspective(1000px) rotateX(2deg)`,
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/70 to-background/90" />
       </div>
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-8 text-center">
-        <h1
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white mb-6 animate-in fade-in slide-in-from-bottom-8 duration-1000"
-          data-testid="text-hero-title"
-        >
-          Empowering Digital Reach
-        </h1>
+      <div className="absolute inset-0 z-0 overflow-hidden opacity-20">
+        {[...Array(20)].map((_, i) => (
+          <div
+            key={i}
+            className="absolute h-px bg-gradient-to-r from-transparent via-accent to-transparent hyperspeed-line"
+            style={{
+              width: '200%',
+              left: '-50%',
+              top: `${Math.random() * 100}%`,
+              animationDelay: `${Math.random() * 2}s`,
+            }}
+          />
+        ))}
+      </div>
+
+      <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-8 text-center" style={{ perspective: '1000px' }}>
+        <div className="float-3d">
+          <h1
+            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent mb-6 animate-in fade-in slide-in-from-bottom-8 duration-1000"
+            data-testid="text-hero-title"
+            style={{ 
+              textShadow: '0 0 80px rgba(168, 85, 247, 0.4)',
+            }}
+          >
+            Empowering Digital Reach
+          </h1>
+        </div>
         <p
-          className="text-lg sm:text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200"
+          className="text-xl sm:text-2xl md:text-3xl text-foreground/90 mb-12 max-w-3xl mx-auto animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200"
           data-testid="text-hero-subtitle"
+          style={{
+            transform: 'perspective(800px) translateZ(20px)',
+          }}
         >
           Building and scaling global e-commerce brands across fashion, tech and lifestyle.
         </p>
@@ -47,28 +72,21 @@ export default function HeroSection() {
           <Button
             size="lg"
             onClick={() => scrollToSection('stores')}
-            className="bg-primary/90 backdrop-blur-md hover:bg-primary border border-primary-border text-lg px-8 h-12"
+            className="bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 border-0 text-lg px-8 h-12 shadow-lg shadow-primary/50"
             data-testid="button-view-stores"
+            style={{
+              transform: 'perspective(800px) translateZ(30px)',
+            }}
           >
             View Stores
             <ArrowRight className="ml-2 w-5 h-5" />
-          </Button>
-          <Button
-            size="lg"
-            variant="outline"
-            onClick={() => scrollToSection('careers')}
-            className="bg-white/10 backdrop-blur-md text-white border-white/30 hover:bg-white/20 text-lg px-8 h-12"
-            data-testid="button-join-team"
-          >
-            <Users className="mr-2 w-5 h-5" />
-            Join Our Team
           </Button>
         </div>
       </div>
 
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-        <div className="w-6 h-10 border-2 border-white/50 rounded-full flex items-start justify-center p-2">
-          <div className="w-1.5 h-3 bg-white/50 rounded-full" />
+        <div className="w-6 h-10 border-2 border-primary/50 rounded-full flex items-start justify-center p-2">
+          <div className="w-1.5 h-3 bg-gradient-to-b from-primary to-accent rounded-full" />
         </div>
       </div>
     </section>
