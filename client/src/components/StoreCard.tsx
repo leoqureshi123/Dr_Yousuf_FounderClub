@@ -9,17 +9,31 @@ import fashionImage from '@assets/generated_images/Fashion_store_thumbnail_0e392
 import electronicsImage from '@assets/generated_images/Electronics_store_thumbnail_45847afd.png';
 import giftsImage from '@assets/generated_images/Gifts_store_thumbnail_d02c6e93.png';
 import handmadeImage from '@assets/generated_images/Handmade_clothing_store_thumbnail_9a2ec2d4.png';
+import lingerieImage from '@assets/generated_images/Luxury_lingerie_store_display_3a6e7245.png';
+import handbagImage from '@assets/generated_images/Designer_handbag_store_display_d778e946.png';
+import sunglassesImage from '@assets/generated_images/Sunglasses_boutique_display_aeff64a5.png';
+import jewelryImage from '@assets/generated_images/Fine_jewelry_store_display_de65cf5c.png';
+import perfumeImage from '@assets/generated_images/Luxury_perfume_store_display_ce85ab76.png';
+import beautyImage from '@assets/generated_images/Beauty_products_store_display_7bbbc5e7.png';
+import toysImage from '@assets/generated_images/Kids_toys_store_display_0eb62a0e.png';
+import homedecorImage from '@assets/generated_images/Home_decor_store_display_5ca862ac.png';
+import fitnessImage from '@assets/generated_images/Fitness_gear_store_display_d0ca602e.png';
+import coffeeImage from '@assets/generated_images/Gourmet_coffee_store_display_da0fd8fe.png';
+import mensshoesImage from '@assets/generated_images/Mens_formal_shoes_display_668b06c4.png';
+import womensImage from '@assets/generated_images/Womens_boutique_clothing_display_daca52f7.png';
+import nightwearImage from '@assets/generated_images/Luxury_nightwear_store_display_43828ba3.png';
+import nightwear2Image from '@assets/generated_images/Tech_accessories_store_display_b31d4a92.png';
 
 interface StoreCardProps {
   name: string;
   url: string;
   category: string;
-  imageType: 'watches' | 'abaya' | 'shoes' | 'menswear' | 'bridal' | 'fashion' | 'electronics' | 'gifts' | 'handmade' | 'lingerie';
+  imageType: string;
   delay?: number;
   index: number;
 }
 
-const imageMap = {
+const imageMap: Record<string, string> = {
   watches: watchesImage,
   abaya: abayaImage,
   shoes: shoesImage,
@@ -29,7 +43,20 @@ const imageMap = {
   electronics: electronicsImage,
   gifts: giftsImage,
   handmade: handmadeImage,
-  lingerie: fashionImage,
+  lingerie: lingerieImage,
+  handbag: handbagImage,
+  sunglasses: sunglassesImage,
+  jewelry: jewelryImage,
+  perfume: perfumeImage,
+  beauty: beautyImage,
+  toys: toysImage,
+  homedecor: homedecorImage,
+  fitness: fitnessImage,
+  coffee: coffeeImage,
+  mensshoes: mensshoesImage,
+  womens: womensImage,
+  nightwear: nightwearImage,
+  nightwear2: nightwear2Image,
 };
 
 const gradientOverlays = [
@@ -44,7 +71,7 @@ const gradientOverlays = [
 ];
 
 export default function StoreCard({ name, url, category, imageType, delay = 0, index }: StoreCardProps) {
-  const image = imageMap[imageType];
+  const image = imageMap[imageType] || fashionImage;
   const gradientOverlay = gradientOverlays[index % gradientOverlays.length];
   const rotation = (index % 3) - 1;
 
