@@ -35,6 +35,7 @@ export default function StoresSection() {
               category={store.category}
               imageType={store.imageType}
               delay={index * 50}
+              index={index}
             />
           ))}
         </div>

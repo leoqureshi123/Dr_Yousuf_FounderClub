@@ -16,6 +16,7 @@ interface StoreCardProps {
   category: string;
   imageType: 'watches' | 'abaya' | 'shoes' | 'menswear' | 'bridal' | 'fashion' | 'electronics' | 'gifts' | 'handmade' | 'lingerie';
   delay?: number;
+  index: number;
 }
 
 const imageMap = {
@@ -31,41 +32,78 @@ const imageMap = {
   lingerie: fashionImage,
 };
 
-export default function StoreCard({ name, url, category, imageType, delay = 0 }: StoreCardProps) {
+const gradientOverlays = [
+  'from-accent/40 via-primary/30 to-transparent',
+  'from-primary/40 via-accent/30 to-transparent',
+  'from-accent/30 via-transparent to-primary/40',
+  'from-primary/30 via-transparent to-accent/40',
+  'from-accent/50 via-primary/20 to-accent/30',
+  'from-primary/50 via-accent/20 to-primary/30',
+  'from-transparent via-accent/40 to-primary/30',
+  'from-transparent via-primary/40 to-accent/30',
+];
+
+export default function StoreCard({ name, url, category, imageType, delay = 0, index }: StoreCardProps) {
   const image = imageMap[imageType];
+  const gradientOverlay = gradientOverlays[index % gradientOverlays.length];
+  const rotation = (index % 3) - 1;
 
   return (
     <a
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group block bg-gradient-to-br from-card/60 to-card/30 border border-primary/20 rounded-xl overflow-hidden backdrop-blur-sm hover-elevate active-elevate-2 transition-all duration-300 hover:shadow-2xl hover:-translate-y-2"
+      className="group block relative bg-gradient-to-br from-card/60 to-card/30 border-2 border-accent/30 rounded-xl overflow-hidden backdrop-blur-sm green-shine hover-elevate active-elevate-2 transition-all duration-300 hover:-translate-y-2 card-glow"
       style={{ 
-        animationDelay: `${delay}ms`,
-        boxShadow: '0 0 30px rgba(168, 85, 247, 0.15)',
+        animationDelay: `${delay}ms, ${index * 0.2}s`,
         transform: 'perspective(1000px) rotateY(0deg)',
       }}
       data-testid={`card-store-${name.toLowerCase().replace(/\s+/g, '-')}`}
     >
-      <div className="relative aspect-square overflow-hidden bg-gradient-to-br from-primary/10 to-accent/10">
+      <div className="relative aspect-square overflow-hidden">
+        <div className={`absolute inset-0 bg-gradient-to-br ${gradientOverlay} z-10 mix-blend-overlay`} />
+        
         <img
           src={image}
           alt={name}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 group-hover:rotate-2"
+          className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
+          style={{
+            filter: `hue-rotate(${index * 15}deg) saturate(1.1)`,
+            transform: `rotate(${rotation}deg) scale(1.05)`,
+          }}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-card/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-        <div className="absolute top-3 right-3 bg-gradient-to-br from-primary/90 to-accent/90 backdrop-blur-sm p-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 shadow-lg">
+        
+        <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300 z-20" />
+        
+        <div className="absolute inset-0 bg-gradient-to-br from-accent/20 via-transparent to-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20" />
+        
+        <div className="absolute top-3 right-3 bg-gradient-to-br from-accent/90 to-primary/90 backdrop-blur-sm p-2 rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-lg shadow-accent/50 z-30">
           <ExternalLink className="w-4 h-4 text-white" />
         </div>
+
+        <div 
+          className="absolute inset-0 bg-gradient-to-r from-transparent via-accent/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20"
+          style={{
+            animation: 'greenShine 2s ease-in-out infinite',
+            animationPlayState: 'paused',
+          }}
+        />
       </div>
-      <div className="p-6">
-        <h3 className="text-xl font-semibold text-foreground mb-2 group-hover:text-primary transition-colors" data-testid={`text-store-name-${name.toLowerCase().replace(/\s+/g, '-')}`}>
+      
+      <div className="relative p-6 z-30">
+        <h3 className="text-xl font-semibold text-foreground mb-2 group-hover:text-accent transition-colors" data-testid={`text-store-name-${name.toLowerCase().replace(/\s+/g, '-')}`}>
           {name}
         </h3>
-        <Badge variant="secondary" className="text-sm bg-gradient-to-r from-primary/20 to-accent/20 border-primary/30" data-testid={`badge-category-${category.toLowerCase().replace(/\s+/g, '-')}`}>
+        <Badge 
+          variant="secondary" 
+          className="text-sm bg-gradient-to-r from-accent/30 to-primary/30 border-accent/40 shadow-lg shadow-accent/20" 
+          data-testid={`badge-category-${category.toLowerCase().replace(/\s+/g, '-')}`}
+        >
           {category}
         </Badge>
       </div>
+
+      <div className="absolute inset-0 border-2 border-accent/0 group-hover:border-accent/60 rounded-xl transition-all duration-300 pointer-events-none z-40" />
     </a>
   );
 }

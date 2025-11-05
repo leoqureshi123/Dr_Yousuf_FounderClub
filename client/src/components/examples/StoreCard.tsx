@@ -8,6 +8,7 @@ export default function StoreCardExample() {
         url="https://www.bqwatches.com"
         category="Watches"
         imageType="watches"
+        index={0}
       />
     </div>
   );
