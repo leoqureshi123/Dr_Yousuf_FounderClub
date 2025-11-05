@@ -44,8 +44,8 @@ export default function FeaturesSection() {
   const { ref, isVisible } = useScrollAnimation(0.2);
 
   return (
-    <section id="features" className="relative py-24 md:py-32 overflow-hidden" ref={ref}>
-      <div className="absolute inset-0 bg-gradient-to-b from-background via-card/50 to-background" />
+    <section id="features" className="relative py-16 md:py-24 overflow-hidden" ref={ref}>
+      <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-card/30 to-background/70" />
       
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         <div className="text-center mb-16">
@@ -68,7 +68,7 @@ export default function FeaturesSection() {
             return (
               <div
                 key={index}
-                className={`group relative bg-gradient-to-br from-card/60 to-card/30 p-8 rounded-xl border border-primary/20 backdrop-blur-sm hover-elevate active-elevate-2 transition-all duration-700 ${
+                className={`group relative bg-gradient-to-br from-card/20 to-card/10 p-8 rounded-xl border border-primary/10 hover-elevate active-elevate-2 transition-all duration-700 overflow-hidden ${
                   isVisible ? 'opacity-100 translate-x-0' : `opacity-0 ${translateX}`
                 }`}
                 style={{ 
@@ -79,6 +79,11 @@ export default function FeaturesSection() {
                 data-testid={`card-feature-${index}`}
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                
+                {/* Animated snake border */}
+                <div className="absolute inset-0 rounded-xl overflow-hidden pointer-events-none">
+                  <div className="absolute top-0 left-0 w-full h-0.5 bg-green-500 origin-left scale-x-0 group-hover:snake-animation transition-transform duration-1000 ease-linear"></div>
+                </div>
                 
                 <div className="relative mb-4">
                   <div className="w-14 h-14 bg-gradient-to-br from-primary/20 to-accent/20 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">

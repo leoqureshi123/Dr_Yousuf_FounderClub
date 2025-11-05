@@ -5,6 +5,7 @@ import { Menu, X } from 'lucide-react';
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [gradientClass, setGradientClass] = useState('text-purple-500');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -12,6 +13,17 @@ export default function Navigation() {
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Change gradient color every 10 seconds
+  useEffect(() => {
+    const gradientInterval = setInterval(() => {
+      setGradientClass(prev => 
+        prev === 'text-purple-500' ? 'text-green-500' : 'text-purple-500'
+      );
+    }, 10000); // Every 10 seconds
+
+    return () => clearInterval(gradientInterval);
   }, []);
 
   const scrollToSection = (id: string) => {
@@ -29,16 +41,15 @@ export default function Navigation() {
     { id: 'about', label: 'About' },
     { id: 'features', label: 'Features' },
     { id: 'stores', label: 'Stores' },
-    { id: 'careers', label: 'Careers' },
-    { id: 'contact', label: 'Contact' },
+   
   ];
 
   return (
     <>
       <nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled ? 'bg-background/80 backdrop-blur-lg shadow-md py-3' : 'bg-transparent py-6'
-        }`}
+          isScrolled ? 'bg-transparent' : 'bg-gradient-to-r from-purple-900 to-green-900'
+        } py-3`}
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="flex items-center justify-between">
@@ -47,7 +58,9 @@ export default function Navigation() {
               className="text-xl lg:text-2xl font-bold text-foreground hover-elevate active-elevate-2 px-3 py-2 rounded-md transition-all"
               data-testid="button-logo"
             >
-              Founders Club
+              <span className="bg-gradient-to-r from-green-500 to-white bg-clip-text text-transparent font-extrabold drop-shadow-[0_2px_2px_rgba(0,0,0,0.3)]">
+                Founders Club
+              </span>
             </button>
 
             <div className="hidden md:flex items-center gap-1">
@@ -57,7 +70,7 @@ export default function Navigation() {
                   variant="ghost"
                   onClick={() => scrollToSection(link.id)}
                   data-testid={`link-nav-${link.id}`}
-                  className="text-base"
+                  className="text-base text-white hover:bg-white/20"
                 >
                   {link.label}
                 </Button>
@@ -67,7 +80,7 @@ export default function Navigation() {
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden"
+              className="md:hidden text-white"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               data-testid="button-mobile-menu"
             >
@@ -78,7 +91,7 @@ export default function Navigation() {
       </nav>
 
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-40 bg-background md:hidden pt-20">
+        <div className="fixed inset-0 z-40 bg-black/80 md:hidden pt-20">
           <div className="flex flex-col items-center gap-4 p-6">
             {navLinks.map((link) => (
               <Button
@@ -86,7 +99,7 @@ export default function Navigation() {
                 variant="ghost"
                 onClick={() => scrollToSection(link.id)}
                 data-testid={`link-mobile-${link.id}`}
-                className="w-full text-lg"
+                className="w-full text-lg text-white hover:bg-white/20"
               >
                 {link.label}
               </Button>

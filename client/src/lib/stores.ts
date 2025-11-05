@@ -29,5 +29,5 @@ export const stores: Store[] = [
   { id: '20', name: 'Laptop Outlet', url: 'https://www.laptopoutlet.co.uk/', category: 'Electronics', imageType: 'electronics' },
   { id: '21', name: 'Dression Store', url: 'https://dressionstore.com', category: 'Lingerie/Nighties', imageType: 'coffee' },
   { id: '22', name: 'Durole', url: 'https://durole.com', category: 'Lingerie & Panties', imageType: 'mensshoes' },
-  { id: '23', name: 'Aabirah Boutique', url: 'https://www.aabirah.boutique', category: 'Fashion', imageType: 'toys' },
+  { id: '23', name: 'Aabirah Boutique', url: 'https://www.aabirah.boutique', category: 'Fashion', imageType: 'aabirah' },
 ];

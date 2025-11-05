@@ -4,7 +4,7 @@ export default function AboutSection() {
   const { ref, isVisible } = useScrollAnimation(0.2);
 
   return (
-    <section id="about" className="relative py-24 md:py-32 overflow-hidden" ref={ref}>
+    <section id="about" className="relative py-20 md:py-24 overflow-hidden" ref={ref}>
       <div className="absolute inset-0 liquid-ether opacity-20" />
       
       <div className="absolute inset-0 overflow-hidden opacity-10">
@@ -24,7 +24,7 @@ export default function AboutSection() {
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           <div
             className={`transition-all duration-1000 ${
               isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'
@@ -39,16 +39,13 @@ export default function AboutSection() {
             >
               About Founders Club
             </h2>
-            <div className="space-y-4 text-base md:text-lg text-foreground/80">
+            <div className="space-y-6 text-base md:text-lg text-foreground/80">
               <p data-testid="text-about-line1">
-                Led by Dr. Yousuf, we create and scale global e-commerce brands.
-              </p>
-              <p data-testid="text-about-line2">
-                With 23+ successful stores, we turn ideas into profitable digital ventures.
-              </p>
-              <p data-testid="text-about-line3">
-                Innovation, design, and growth define everything we do.
-              </p>
+                Led by  Yousuf, we create and scale global e-commerce brands.
+              With 23+ successful stores, we turn ideas into profitable digital ventures.
+            Innovation, design, and growth define everything we do.
+             </p>
+             
             </div>
           </div>
 
@@ -60,7 +57,7 @@ export default function AboutSection() {
               transform: isVisible ? 'perspective(1000px) rotateY(0deg)' : 'perspective(1000px) rotateY(15deg)',
             }}
           >
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-2 gap-8">
               {[
                 { value: '23+', label: 'Active Stores', testId: 'stores' },
                 { value: '8', label: 'Categories', testId: 'categories' },

@@ -1,4 +1,4 @@
-import { Mail, Linkedin, Twitter, Facebook, Link as LinkIcon } from 'lucide-react';
+import { Mail, Linkedin, Twitter, Facebook, Link as LinkIcon, Globe, ShoppingBag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export default function Footer() {
@@ -19,8 +19,10 @@ export default function Footer() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           <div>
-            <h3 className="text-lg font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent mb-4">
-              Founders Club
+            <h3 className="text-lg font-bold mb-4">
+              <span className="bg-gradient-to-r from-green-500 to-white bg-clip-text text-transparent font-extrabold drop-shadow-[0_2px_2px_rgba(0,0,0,0.3)]">
+                Founders Club
+              </span>
             </h3>
             <p className="text-sm text-foreground/70">
               Empowering digital reach through innovative e-commerce solutions.
@@ -46,18 +48,45 @@ export default function Footer() {
           <div>
             <h4 className="text-sm font-semibold text-foreground mb-4">Categories</h4>
             <div className="space-y-2">
-              {['Fashion', 'Watches', 'Bridal', 'Electronics'].map((category) => (
-                <div key={category} className="text-sm text-foreground/70">
-                  {category}
-                </div>
-              ))}
+              <a 
+                href="https://www.aabirah.boutique/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="block text-sm text-foreground/70 hover:text-primary transition-colors"
+              >
+                Fashion
+              </a>
+              <a 
+                href="https://www.bqwatches.com/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="block text-sm text-foreground/70 hover:text-primary transition-colors"
+              >
+                Watches
+              </a>
+              <a 
+                href="https://qamaash.co.uk/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="block text-sm text-foreground/70 hover:text-primary transition-colors"
+              >
+                Bridal
+              </a>
+              <a 
+                href="https://www.laptopoutlet.co.uk/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="block text-sm text-foreground/70 hover:text-primary transition-colors"
+              >
+                Electronics
+              </a>
             </div>
           </div>
 
           <div>
             <h4 className="text-sm font-semibold text-foreground mb-4">Want to Join?</h4>
             <a
-              href="https://forms.gle/your-form-link"
+              href="https://www.foundersclubofficial.com/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 text-white rounded-lg transition-all hover:shadow-lg hover:shadow-primary/50"
@@ -67,17 +96,25 @@ export default function Footer() {
               Connect With Us
             </a>
             <div className="flex gap-2 mt-4">
-              <Button variant="ghost" size="icon" className="hover:text-primary" data-testid="button-social-mail">
-                <Mail className="w-5 h-5" />
+              <Button variant="ghost" size="icon" className="hover:text-primary" data-testid="button-social-mail" asChild>
+                <a href="https://linktr.ee/dryousi77" target="_blank" rel="noopener noreferrer">
+                  <Mail className="w-5 h-5" />
+                </a>
               </Button>
-              <Button variant="ghost" size="icon" className="hover:text-primary" data-testid="button-social-linkedin">
-                <Linkedin className="w-5 h-5" />
+              <Button variant="ghost" size="icon" className="hover:text-primary" data-testid="button-social-linkedin" asChild>
+                <a href="https://www.foundersclubofficial.com/" target="_blank" rel="noopener noreferrer">
+                  <Globe className="w-5 h-5" />
+                </a>
               </Button>
-              <Button variant="ghost" size="icon" className="hover:text-primary" data-testid="button-social-twitter">
-                <Twitter className="w-5 h-5" />
+              <Button variant="ghost" size="icon" className="hover:text-primary" data-testid="button-social-twitter" asChild>
+                <a href="https://foundersclub.com" target="_blank" rel="noopener noreferrer">
+                  <ShoppingBag className="w-5 h-5" />
+                </a>
               </Button>
-              <Button variant="ghost" size="icon" className="hover:text-primary" data-testid="button-social-facebook">
-                <Facebook className="w-5 h-5" />
+              <Button variant="ghost" size="icon" className="hover:text-primary" data-testid="button-social-facebook" asChild>
+                <a href="https://www.facebook.com/share/1FdNYFQzwX/" target="_blank" rel="noopener noreferrer">
+                  <Facebook className="w-5 h-5" />
+                </a>
               </Button>
             </div>
           </div>
@@ -85,7 +122,7 @@ export default function Footer() {
 
         <div className="pt-8 border-t border-primary/20 text-center">
           <p className="text-sm text-foreground/60">
-            © {new Date().getFullYear()} Founders Club by Dr. Yousuf. All rights reserved.
+            © {new Date().getFullYear()} Founders Club by Yousuf. All rights reserved.
           </p>
         </div>
       </div>

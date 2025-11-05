@@ -23,6 +23,7 @@ import mensshoesImage from '@assets/generated_images/Mens_formal_shoes_display_6
 import womensImage from '@assets/generated_images/Womens_boutique_clothing_display_daca52f7.png';
 import nightwearImage from '@assets/generated_images/Luxury_nightwear_store_display_43828ba3.png';
 import nightwear2Image from '@assets/generated_images/Tech_accessories_store_display_b31d4a92.png';
+import aabirahImage from '@assets/generated_images/WhatsApp Image 2025-11-05 at 4.57.39 PM.jpeg';
 
 interface StoreCardProps {
   name: string;
@@ -57,6 +58,7 @@ const imageMap: Record<string, string> = {
   womens: womensImage,
   nightwear: nightwearImage,
   nightwear2: nightwear2Image,
+  aabirah: aabirahImage,
 };
 
 const gradientOverlays = [
@@ -80,7 +82,7 @@ export default function StoreCard({ name, url, category, imageType, delay = 0, i
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group block relative bg-gradient-to-br from-card/60 to-card/30 border-2 border-accent/30 rounded-xl overflow-hidden backdrop-blur-sm green-shine hover-elevate active-elevate-2 transition-all duration-300 hover:-translate-y-2 card-glow"
+      className="group block relative bg-gradient-to-br from-card/60 to-card/30 border-2 border-accent/30 rounded-xl overflow-hidden backdrop-blur-sm green-shine hover-elevate active-elevate-2 transition-all duration-500 hover:-translate-y-3 card-glow hover:shadow-2xl hover:z-50"
       style={{ 
         animationDelay: `${delay}ms, ${index * 0.2}s`,
         transform: 'perspective(1000px) rotateY(0deg)',
@@ -93,7 +95,7 @@ export default function StoreCard({ name, url, category, imageType, delay = 0, i
         <img
           src={image}
           alt={name}
-          className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"
+          className="w-full h-full object-cover transition-all duration-700 group-hover:scale-125"
           style={{
             filter: `hue-rotate(${index * 15}deg) saturate(1.1)`,
             transform: `rotate(${rotation}deg) scale(1.05)`,
@@ -118,7 +120,7 @@ export default function StoreCard({ name, url, category, imageType, delay = 0, i
       </div>
       
       <div className="relative p-6 z-30">
-        <h3 className="text-xl font-semibold text-foreground mb-2 group-hover:text-accent transition-colors" data-testid={`text-store-name-${name.toLowerCase().replace(/\s+/g, '-')}`}>
+        <h3 className="text-xl font-semibold text-foreground mb-2 group-hover:text-accent transition-colors duration-300" data-testid={`text-store-name-${name.toLowerCase().replace(/\s+/g, '-')}`}>
           {name}
         </h3>
         <Badge 
