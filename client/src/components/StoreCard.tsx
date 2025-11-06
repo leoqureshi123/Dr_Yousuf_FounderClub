@@ -100,13 +100,15 @@ export default function StoreCard({ name, url, category, imageType, delay = 0, i
             filter: `hue-rotate(${index * 15}deg) saturate(1.1)`,
             transform: `rotate(${rotation}deg) scale(1.05)`,
           }}
+          // Added loading attribute to ensure images load properly on mobile
+          loading="lazy"
         />
         
         <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300 z-20" />
         
         <div className="absolute inset-0 bg-gradient-to-br from-accent/20 via-transparent to-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20" />
         
-        <div className="absolute top-3 right-3 bg-gradient-to-br from-accent/90 to-primary/90 backdrop-blur-sm p-2 rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-lg shadow-accent/50 z-30">
+        <div className="absolute top-3 right-3 bg-gradient-to-br from-accent/90 to-primary/90 backdrop-blur-sm p-2 rounded-lg opacity-100 group-hover:opacity-100 transition-all duration-300 shadow-lg shadow-accent/50 z-30">
           <ExternalLink className="w-4 h-4 text-white" />
         </div>
 
